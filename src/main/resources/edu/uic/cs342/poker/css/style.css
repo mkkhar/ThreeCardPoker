@@ -1,0 +1,22 @@
+.welcome-root {
+    -fx-background-color: #2E1B21;
+    -fx-background-image: url("welcomepage.png");
+    -fx-background-size: cover;
+    -fx-background-position: 100px center;
+
+
+}
+
+.welcome-label {
+    -fx-font-color: #9A6073;
+    -fx-font-style: oblique;
+    -fx-font-size: 22px;
+    -fx-font-weight: 900;
+}
+
+.button {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-font-color: #2D1D22;
+    -fx-padding: 10px 60px;
+}
