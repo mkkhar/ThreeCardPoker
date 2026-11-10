@@ -18,9 +18,9 @@
     <right>
         <VBox spacing="20">
             <padding><Insets right="35" top="65"/></padding>
-            <Button text="Start" onAction="#handleStartButton"/>
-            <Button text="Instructions"/>
-            <Button text="Exit"/>
+            <Button text="Start" onAction="#handleStartButton" styleClass="welcome-button"/>
+            <Button text="Instructions" onAction="#handleInstructionButton" styleClass="welcome-button"/>
+            <Button text="Exit" onAction="#handleExitButton" styleClass="welcome-button"/>
         </VBox>
     </right>
 

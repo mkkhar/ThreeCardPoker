@@ -8,15 +8,98 @@
 }
 
 .welcome-label {
-    -fx-font-color: #9A6073;
+    -fx-text-fill: #9A6073;
     -fx-font-style: oblique;
     -fx-font-size: 22px;
     -fx-font-weight: 900;
 }
 
+.welcome-button {
+    -fx-background-color: #764C5AD9;
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #2D1D22;
+    -fx-padding: 10px 60px;
+}
+
+.gamePage {
+    -fx-background-color: #633B48;
+}
+
+.dillerCardClosed {
+    -fx-background-color: #2E1B21;
+    -fx-background-image: url("card-lace.png");
+    -fx-background-size: cover;
+    -fx-background-position: 100px center;
+}
+
+.EarningsHeader {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-style: oblique;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.earningsLabel {
+    -fx-text-fill: #CCCCCC;
+    -fx-font-style: oblique;
+    -fx-font-size: 12px;
+}
+
 .button {
     -fx-font-size: 14px;
     -fx-font-weight: 600;
-    -fx-font-color: #2D1D22;
+    -fx-text-fill: #2D1D22;
     -fx-padding: 10px 60px;
+}
+
+.phaseLabel {
+    -fx-text-fill: #8E8B8B;
+    -fx-font-style: oblique;
+    -fx-font-size: 9px;
+}
+
+.CurrentStage {
+    -fx-background-color: #AF5D77;
+}
+
+.PastStage {
+    -fx-background-color: #1E1E1E;
+}
+
+.FutureStage {
+    -fx-background-color: #757575;
+}
+
+.AmountBox {
+     -fx-background-color: #D9D9D9;
+}
+
+.Ante-Pair {
+    -fx-padding: 0 5 0 5;
+    -fx-text-fill: #5C3542;
+    -fx-font-style: oblique;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.textField {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #8F8F8F;
+    -fx-font-style: oblique;
+    -fx-font-size: 7px;
+}
+
+.Bet-Fold {
+    -fx-padding: 0 5 0 5;
+    -fx-text-fill: #2C1A20;
+    -fx-font-style: oblique;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.gamephaseinfo {
+    -fx-text-fill: #B1AAAA;
+    -fx-font-style: oblique;
+    -fx-font-size: 10px;
 }
