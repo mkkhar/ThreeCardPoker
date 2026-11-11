@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.uic.cs342.poker.controller.GameController"
+            prefHeight="400.0" prefWidth="600.0" styleClass="gamePage">
+
+    <Button AnchorPane.topAnchor="2" AnchorPane.leftAnchor="2" text="Back" onAction="#handleBackButton" styleClass="BackButton"/>
+    <VBox AnchorPane.topAnchor="18" AnchorPane.leftAnchor="10" spacing="4">
+        <Label fx:id="CurrentEarnings" text="Current Earnings" styleClass="EarningsHeader"/>
+        <Label fx:id="EarningsPlayer1" text="LEFT PLAYER: $100" styleClass="earningsLabel"/>
+        <Label fx:id="EarningsPlayer2" text="RIGHT PLAYER: $100" styleClass="earningsLabel"/>
+    </VBox>
+    <HBox AnchorPane.topAnchor="8" AnchorPane.rightAnchor="145" spacing="4">
+        <StackPane fx:id="dillerCard1" prefHeight="90.0" prefWidth="65.0" styleClass="dillerCardClosed"/>
+        <StackPane fx:id="dillerCard2" prefHeight="90.0" prefWidth="65.0" styleClass="dillerCardClosed"/>
+        <StackPane fx:id="dillerCard3" prefHeight="90.0" prefWidth="65.0" styleClass="dillerCardClosed"/>
+    </HBox>
+    <VBox AnchorPane.topAnchor="8" AnchorPane.rightAnchor="8" spacing="9">
+        <Label fx:id="TotalWinningsHeader" text="Cumulative Winnings:" styleClass="EarningsHeader"/>
+        <Label fx:id="TotalWinningsNumber" text="\$0" styleClass="earningsLabel"/>
+    </VBox>
+    <VBox AnchorPane.topAnchor="97" AnchorPane.leftAnchor="5">
+        <Label fx:id="GamePhaseInfo" text="View your cards and blablabla" styleClass="gamephaseinfo"/>
+        <HBox spacing="2">
+            <VBox>
+                <StackPane fx:id="FirstPhaseBox" prefHeight="5.0" prefWidth="115.0" styleClass="CurrentStage"/>
+                <Label fx:id="BettingPhase" text="Betting" styleClass="phaseLabel"/>
+            </VBox>
+            <VBox>
+                <StackPane fx:id="SecondPhaseBox" prefHeight="5.0" prefWidth="115.0" styleClass="FutureStage"/>
+                <Label fx:id="DecisionPhase" text="Decision" styleClass="phaseLabel"/>
+            </VBox>
+            <VBox>
+                <StackPane fx:id="ThirdPhaseBox" prefHeight="5.0" prefWidth="115.0" styleClass="FutureStage"/>
+                <Label fx:id="RevealPhase" text="Reveal" styleClass="phaseLabel"/>
+            </VBox>
+            <VBox>
+                <StackPane fx:id="FourthPhaseBox" prefHeight="5.0" prefWidth="115.0" styleClass="FutureStage"/>
+                <Label fx:id="ResultPhase" text="Result" styleClass="phaseLabel"/>
+            </VBox>
+        </HBox>
+    </VBox>
+    <HBox AnchorPane.topAnchor="140" AnchorPane.leftAnchor="10" spacing="5">
+        <VBox styleClass="AmountBox" maxWidth="45" maxHeight="25">
+            <Label fx:id="Ante1" text="Ante" styleClass="Ante-Pair"/>
+            <TextField fx:id="anteField1" promptText="Enter amount" styleClass="textField"/>
+        </VBox>
+        <VBox styleClass="AmountBox" maxWidth="50" maxHeight="25">
+            <Label fx:id="Pair1" text="Pair+" styleClass="Ante-Pair"/>
+            <TextField fx:id="pairField1" promptText="Enter amount" styleClass="textField"/>
+        </VBox>
+        <VBox spacing="2">
+            <Button text="Deal" styleClass="Bet-Fold"/>
+            <Button text="Fold" styleClass="Bet-Fold"/>
+        </VBox>
+    </HBox>
+
+    <HBox AnchorPane.topAnchor="140" AnchorPane.rightAnchor="10" spacing="5">
+        <VBox spacing="2">
+            <Button text="Deal" styleClass="Bet-Fold"/>
+            <Button text="Fold" styleClass="Bet-Fold"/>
+        </VBox>
+        <VBox styleClass="AmountBox" maxWidth="45" maxHeight="25">
+            <Label fx:id="Ante2" text="Ante" styleClass="Ante-Pair"/>
+            <TextField fx:id="anteField2" promptText="Enter amount" styleClass="textField"/>
+        </VBox>
+        <VBox styleClass="AmountBox" maxWidth="50" maxHeight="25">
+            <Label fx:id="Pair2" text="Pair+" styleClass="Ante-Pair"/>
+            <TextField fx:id="pairField2" promptText="Enter amount" styleClass="textField"/>
+        </VBox>
+    </HBox>
+
+    <HBox AnchorPane.bottomAnchor="7" AnchorPane.leftAnchor="10" spacing="4">
+        <StackPane fx:id="FirstPlayerCard1" prefHeight="90.0" prefWidth="65.0" styleClass="dillerCardClosed"/>
+        <StackPane fx:id="SecondPlayerCard1" prefHeight="90.0" prefWidth="65.0" styleClass="dillerCardClosed"/>
+        <StackPane fx:id="ThirdPlayerCard1" prefHeight="90.0" prefWidth="65.0" styleClass="dillerCardClosed"/>
+    </HBox>
+    <HBox AnchorPane.bottomAnchor="7" AnchorPane.rightAnchor="10" spacing="4">
+        <StackPane fx:id="FirstPlayerCard2" prefHeight="90.0" prefWidth="65.0" styleClass="dillerCardClosed"/>
+        <StackPane fx:id="SecondPlayerCard2" prefHeight="90.0" prefWidth="65.0" styleClass="dillerCardClosed"/>
+        <StackPane fx:id="ThirdPlayerCard3" prefHeight="90.0" prefWidth="65.0" styleClass="dillerCardClosed"/>
+    </HBox>
+
+
+</AnchorPane>

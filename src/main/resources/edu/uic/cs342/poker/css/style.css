@@ -10,16 +10,17 @@
 .welcome-label {
     -fx-text-fill: #9A6073;
     -fx-font-style: oblique;
-    -fx-font-size: 22px;
+    -fx-font-size: 34px;
     -fx-font-weight: 900;
 }
 
 .welcome-button {
-    -fx-background-color: #764C5AD9;
+    -fx-padding: 5 25 5 25;
+    -fx-background-color: #9A6073D9;
+    -fx-text-fill: #2D1D22;
+    -fx-font-style: oblique;
     -fx-font-size: 18px;
     -fx-font-weight: 600;
-    -fx-text-fill: #2D1D22;
-    -fx-padding: 10px 60px;
 }
 
 .gamePage {
@@ -44,13 +45,6 @@
     -fx-text-fill: #CCCCCC;
     -fx-font-style: oblique;
     -fx-font-size: 12px;
-}
-
-.button {
-    -fx-font-size: 14px;
-    -fx-font-weight: 600;
-    -fx-text-fill: #2D1D22;
-    -fx-padding: 10px 60px;
 }
 
 .phaseLabel {
@@ -102,4 +96,33 @@
     -fx-text-fill: #B1AAAA;
     -fx-font-style: oblique;
     -fx-font-size: 10px;
+}
+
+.instructionsHeader {
+    -fx-text-fill: #2E1B21;
+    -fx-font-style: oblique;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.InstrSubHeader {
+    -fx-text-fill: #53323D;
+    -fx-font-style: oblique;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.InstrText {
+    -fx-text-fill: #53323D;
+    -fx-font-style: oblique;
+    -fx-font-size: 9px;
+}
+
+.BackButton {
+    -fx-padding: 0 5 0 5;
+    -fx-background-color: #B1AAAA;
+    -fx-text-fill: #5C3542;
+    -fx-font-style: oblique;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
 }

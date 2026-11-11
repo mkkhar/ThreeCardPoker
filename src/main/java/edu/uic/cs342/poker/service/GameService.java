@@ -1,0 +1,59 @@
+package edu.uic.cs342.poker.service;
+
+import edu.uic.cs342.poker.model.Card;
+
+public class GameService {
+
+
+
+
+
+
+
+
+    public int handRanking(Card card1, Card card2, Card card3) {
+        int hand;
+        boolean oneByOne = false;
+
+        if ( (card1.rank()+1 == card2.rank() && card2.rank()+1 == card3.rank()) ||
+                (card2.rank()+1 == card1.rank() && card1.rank()+1 == card3.rank()) ||
+                (card2.rank()+1 == card3.rank() && card3.rank()+1 == card1.rank()) ||
+                (card1.rank()+1 == card3.rank() && card3.rank()+1 == card2.rank()) ||
+                (card3.rank()+1 == card2.rank() && card2.rank()+1 == card1.rank()) ||
+                (card3.rank()+1 == card1.rank() && card1.rank()+1 == card3.rank()) ) {
+            oneByOne = true;
+        }
+
+        if (card1.suit() == card2.suit() && card3.suit() == card2.suit()
+                && oneByOne) {
+            hand =  1; //"StraightFlush";
+        } else if (card1.rank() == card2.rank() && card3.rank() == card2.rank()) {
+            hand = 2; //"ThreeOfAKind";
+        } else if (oneByOne) {
+            hand = 3; //"Straight";
+        } else if (card1.suit() == card2.suit() && card3.suit() == card2.suit()) {
+            hand = 4; //"Flush";
+        } else if (card1.rank() == card2.rank() || card1.rank() == card3.rank() || card2.rank() == card3.rank()) {
+            hand = 5; //"Pair";
+        } else {
+            hand = 6; //"HighCard";
+        }
+        return hand;
+    }
+
+    public int pairPlusCalculation(int handRank, int bet) {
+        int payout = 0;
+        if (handRank == 1) {
+            payout = bet * 40; //"StraightFlush";
+        } else if (handRank == 2) {
+            payout = bet * 30; //"ThreeOfAKind";
+        } else if (handRank == 3) {
+            payout = bet * 6; //"Straight";
+        } else if (handRank == 4) {
+            payout = bet * 3; //"Flush";
+        } else if (handRank == 5) {
+            payout = bet; //"Pair";
+        }
+        return payout;
+    }
+}

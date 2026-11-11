@@ -10,17 +10,17 @@
             styleClass="welcome-root">
     <left>
         <VBox>
-            <padding><Insets top ="70" left="35"/></padding>
-            <Label fx:id="welcomeLabel" text="Three Card Poker" styleClass="welcome-label"/>
+            <padding><Insets top ="65" left="50"/></padding>
+            <Label fx:id="welcomeLabel" text="Three&#10;  Card&#10;    Poker" styleClass="welcome-label"/>
         </VBox>
     </left>
 
     <right>
         <VBox spacing="20">
-            <padding><Insets right="35" top="65"/></padding>
-            <Button text="Start" onAction="#handleStartButton" styleClass="welcome-button"/>
+            <padding><Insets right="55" top="65"/></padding>
+            <Button text="      Start     " onAction="#handleStartButton" styleClass="welcome-button"/>
             <Button text="Instructions" onAction="#handleInstructionButton" styleClass="welcome-button"/>
-            <Button text="Exit" onAction="#handleExitButton" styleClass="welcome-button"/>
+            <Button text="      Exit      " onAction="#handleExitButton" styleClass="welcome-button"/>
         </VBox>
     </right>
 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<?import javafx.geometry.Insets?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.uic.cs342.poker.controller.InstructionController"
+            prefHeight="400.0" prefWidth="600.0" styleClass="gamePage">
+    <fx:define>
+        <String fx:id="LABEL_01" fx:value="Each player and the dealer receive three cards.&#10;Players can see their own cards before deciding whether to Play or Fold.&#10;The dealer's cards remain hidden until the appropriate point in the round."/>
+        <String fx:id="LABEL_02" fx:value="The dealer must have at least Queen-high to qualify.&#10;If the dealer does not qualify:&#10;• The Play wager is returned.&#10;• The Ante is carried forward according to the original project's rules.&#10;If the dealer qualifies, the player's hand is compared against the dealer's hand to determine the outcome."/>
+        <String fx:id="LABEL_03" fx:value="  1. Straight Flush&#10;  2. Three of a Kind&#10;  3. Straight&#10;  4. Flush&#10;  5. Pair&#10;  6. High Card"/>
+        <String fx:id="LABEL_04" fx:value="  Straight Flush 40:1&#10;  Three of a Kind 30:1&#10;  Straight 6:1&#10;  Flush 3:1&#10;  Pair 1:1"/>
+    </fx:define>
+    <Button AnchorPane.topAnchor="2" AnchorPane.leftAnchor="2" text="Back" onAction="#handleBackButton" styleClass="BackButton"/>
+    <Label AnchorPane.topAnchor="4" AnchorPane.leftAnchor="190" text="Instructions" styleClass="instructionsHeader"/>
+    <VBox AnchorPane.topAnchor="37" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10" styleClass="AmountBox">
+        <padding><Insets left="10"/></padding>
+        <Label text="   Dealing" styleClass="InstrSubHeader"/>
+        <Label text="$LABEL_01" styleClass="InstrText"/>
+        <Label text="   Dealer Qualification" styleClass="InstrSubHeader"/>
+        <Label text="$LABEL_02" styleClass="InstrText"/>
+        <HBox spacing="40">
+            <VBox>
+                <Label text="Hand Rankings" styleClass="InstrSubHeader"/>
+                <Label text="$LABEL_03" styleClass="InstrText"/>
+            </VBox>
+            <VBox>
+                <Label text="Pair Plus Payouts" styleClass="InstrSubHeader"/>
+                <Label text="$LABEL_04" styleClass="InstrText"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</AnchorPane>
