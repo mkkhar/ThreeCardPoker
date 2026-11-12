@@ -3,12 +3,15 @@ package edu.uic.cs342.poker.service;
 import edu.uic.cs342.poker.model.Card;
 
 public class GameService {
-    private int ante1 = 0;
-    private int ante2 = 0;
+    public int player1Money = 100;
+    public int player2Money = 100;
+    public int ante1 = 0;
+    public int ante2 = 0;
     private int pairPlus1 = 0;
     private int pairPlus2 = 0;
+    public int player1Decision = 0; //0 - no decision, 1 - fold, 2 - bet
+    public int player2Decision = 0; //0 - no decision, 1 - fold, 2 - bet
 
-    private int onePlayerBetComplete = 0;
 
     public int parseString(String text) {
         if (text == "") {
@@ -23,17 +26,35 @@ public class GameService {
         return (amount >= 5 && amount <= 25) || amount == 0;
     }
 
-    public int placeBets(int player, int ante, int pairPlus) {
+    public void placeDeals(int player, int ante, int pairPlus) {
         if (player == 1) {
             ante1 = ante;
             pairPlus1 = pairPlus;
-            return onePlayerBetComplete++;
+            player1Money -= (ante + pairPlus);
         } else if (player == 2) {
             ante2 = ante;
             pairPlus2 = pairPlus;
-            return onePlayerBetComplete++;
+            player2Money -= (ante + pairPlus);
         }
-        return 0;
+    }
+
+    public boolean bothPLayersBet() {
+        if (ante1 > 0 && ante2 > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean placeDeals(int player, boolean bet) {
+        if (bet) {
+            if (player == 1) {
+                player1Money -= ante1;
+            } else {
+                player2Money -= ante2;
+            }
+            return true;
+        }
+        return false;
     }
 
 

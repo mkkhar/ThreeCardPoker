@@ -98,6 +98,23 @@
     -fx-font-weight: bold;
 }
 
+.Fold {
+    -fx-padding: 10 50 10 50;
+    -fx-background-color: #BEABABCC;
+    -fx-text-fill: #D5D5D5D9;
+    -fx-font-style: oblique;
+    -fx-font-size: 35px;
+    -fx-font-weight: bold;
+}
+
+.DealButton {
+    -fx-padding: 6 10 6 10;
+    -fx-text-fill: #2C1A20;
+    -fx-font-style: oblique;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
 .gamephaseinfo {
     -fx-text-fill: #B1AAAA;
     -fx-font-style: oblique;
