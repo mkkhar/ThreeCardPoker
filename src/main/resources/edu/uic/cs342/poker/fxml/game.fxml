@@ -27,23 +27,19 @@
         <Label fx:id="TotalWinningsHeader" text="Cumulative Winnings:" styleClass="EarningsHeader"/>
         <Label fx:id="TotalWinningsNumber" text="\$0" styleClass="earningsLabel"/>
     </VBox>
-    <VBox AnchorPane.topAnchor="97" AnchorPane.leftAnchor="5">
-        <Label fx:id="GamePhaseInfo" text="View your cards and blablabla" styleClass="gamephaseinfo"/>
+    <VBox AnchorPane.topAnchor="99" AnchorPane.leftAnchor="5">
+        <Label fx:id="GamePhaseInfo" text="Place your Ante (required) and an optional Pair Plus bet, between $5 and $25." styleClass="gamephaseinfo"/>
         <HBox spacing="2">
             <VBox>
-                <StackPane fx:id="FirstPhaseBox" prefHeight="5.0" prefWidth="115.0" styleClass="CurrentStage"/>
+                <StackPane fx:id="FirstPhaseBox" prefHeight="5.0" prefWidth="150.0" styleClass="CurrentStage"/>
                 <Label fx:id="BettingPhase" text="Betting" styleClass="phaseLabel"/>
             </VBox>
             <VBox>
-                <StackPane fx:id="SecondPhaseBox" prefHeight="5.0" prefWidth="115.0" styleClass="FutureStage"/>
+                <StackPane fx:id="SecondPhaseBox" prefHeight="5.0" prefWidth="150.0" styleClass="FutureStage"/>
                 <Label fx:id="DecisionPhase" text="Decision" styleClass="phaseLabel"/>
             </VBox>
             <VBox>
-                <StackPane fx:id="ThirdPhaseBox" prefHeight="5.0" prefWidth="115.0" styleClass="FutureStage"/>
-                <Label fx:id="RevealPhase" text="Reveal" styleClass="phaseLabel"/>
-            </VBox>
-            <VBox>
-                <StackPane fx:id="FourthPhaseBox" prefHeight="5.0" prefWidth="115.0" styleClass="FutureStage"/>
+                <StackPane fx:id="ThirdPhaseBox" prefHeight="5.0" prefWidth="150.0" styleClass="FutureStage"/>
                 <Label fx:id="ResultPhase" text="Result" styleClass="phaseLabel"/>
             </VBox>
         </HBox>
@@ -58,14 +54,14 @@
             <TextField fx:id="pairField1" promptText="Enter amount" styleClass="textField"/>
         </VBox>
         <VBox spacing="2">
-            <Button text="Deal" styleClass="Bet-Fold"/>
+            <Button text="Deal" onAction="#handleDeal1Button" styleClass="Bet-Fold"/>
             <Button text="Fold" styleClass="Bet-Fold"/>
         </VBox>
     </HBox>
 
     <HBox AnchorPane.topAnchor="140" AnchorPane.rightAnchor="10" spacing="5">
         <VBox spacing="2">
-            <Button text="Deal" styleClass="Bet-Fold"/>
+            <Button text="Deal" onAction="#handleDeal2Button" styleClass="Bet-Fold"/>
             <Button text="Fold" styleClass="Bet-Fold"/>
         </VBox>
         <VBox styleClass="AmountBox" maxWidth="45" maxHeight="25">

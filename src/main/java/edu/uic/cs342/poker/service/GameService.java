@@ -3,13 +3,47 @@ package edu.uic.cs342.poker.service;
 import edu.uic.cs342.poker.model.Card;
 
 public class GameService {
+    private int ante1 = 0;
+    private int ante2 = 0;
+    private int pairPlus1 = 0;
+    private int pairPlus2 = 0;
+
+    private int onePlayerBetComplete = 0;
+
+    public int parseString(String text) {
+        if (text == "") {
+            return 0;
+        }
+        return Integer.parseInt(text);
+    }
+    public boolean isValidAnte(int amount) {
+        return amount >= 5 && amount <= 25;
+    }
+    public boolean isValidPairPlus(int amount) {
+        return (amount >= 5 && amount <= 25) || amount == 0;
+    }
+
+    public int placeBets(int player, int ante, int pairPlus) {
+        if (player == 1) {
+            ante1 = ante;
+            pairPlus1 = pairPlus;
+            return onePlayerBetComplete++;
+        } else if (player == 2) {
+            ante2 = ante;
+            pairPlus2 = pairPlus;
+            return onePlayerBetComplete++;
+        }
+        return 0;
+    }
 
 
+    public void bettingPhase() {}
 
+    public void decisionPhase() {}
 
+    public void revealPhase() {}
 
-
-
+    public void resultPhase() {}
 
     public int handRanking(Card card1, Card card2, Card card3) {
         int hand;

@@ -79,7 +79,13 @@
 
 .textField {
     -fx-background-color: #FFFFFF;
-    -fx-text-fill: #8F8F8F;
+    -fx-text-fill: #4B4B4B;
+    -fx-font-style: oblique;
+    -fx-font-size: 7px;
+}
+.textFieldError {
+    -fx-background-color: #FD7373;
+    -fx-text-fill: #593F3F;
     -fx-font-style: oblique;
     -fx-font-size: 7px;
 }
