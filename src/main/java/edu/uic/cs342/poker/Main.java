@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import edu.uic.cs342.poker.controller.ScreenFit;
 
 public class Main extends Application {
     @Override
@@ -15,7 +16,8 @@ public class Main extends Application {
         Scene scene = new Scene(root, 480, 280);
         scene.getStylesheets().add(
                 Main.class.getResource("/edu/uic/cs342/poker/css/style.css").toExternalForm());
-        stage.setTitle("CS 342 - Three Card Poker Starter");
+        stage.setTitle("CS 342 - Three Card Poker");
+        ScreenFit.fit(scene);
         stage.setScene(scene);
         stage.show();
     }

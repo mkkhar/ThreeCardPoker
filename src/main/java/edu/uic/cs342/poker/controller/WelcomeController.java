@@ -26,8 +26,10 @@ public class WelcomeController {
         Scene scene = new Scene(root, 480, 280);
         scene.getStylesheets().add(
                 Main.class.getResource("/edu/uic/cs342/poker/css/style.css").toExternalForm());
+        ThemeChange.apply(scene);
+        ScreenFit.fit(scene);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();;
-        stage.setTitle("CS 342 - Three Card Poker Starter");
+        stage.setTitle("CS 342 - Three Card Poker");
         stage.setScene(scene);
     }
 
@@ -39,8 +41,10 @@ public class WelcomeController {
         Scene scene = new Scene(root, 480, 280);
         scene.getStylesheets().add(
                 Main.class.getResource("/edu/uic/cs342/poker/css/style.css").toExternalForm());
+        ThemeChange.apply(scene);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();;
-        stage.setTitle("CS 342 - Three Card Poker Starter");
+        stage.setTitle("CS 342 - Three Card Poker");
+        ScreenFit.fit(scene);
         stage.setScene(scene);
     }
 
@@ -48,4 +52,10 @@ public class WelcomeController {
     private void handleExitButton() {
         Platform.exit();
     }
+
+    @FXML
+    private void handleThemeButton(ActionEvent event) {
+        ThemeChange.toggle(((Node) event.getSource()).getScene());
+    }
+
 }
