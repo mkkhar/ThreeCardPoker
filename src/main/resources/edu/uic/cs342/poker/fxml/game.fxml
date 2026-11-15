@@ -13,6 +13,7 @@
             prefHeight="400.0" prefWidth="600.0" styleClass="gamePage">
 
     <Button AnchorPane.topAnchor="2" AnchorPane.leftAnchor="2" text="Back" onAction="#handleBackButton" styleClass="BackButton"/>
+    <Button AnchorPane.topAnchor="2" AnchorPane.leftAnchor="50" text="Theme" onAction="#handleThemeButton" styleClass="BackButton"/>
     <VBox AnchorPane.topAnchor="18" AnchorPane.leftAnchor="10" spacing="4">
         <Label fx:id="CurrentEarnings" text="Current Earnings" styleClass="EarningsHeader"/>
         <HBox>

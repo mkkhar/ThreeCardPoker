@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.uic.cs342.poker.controller.ResultsController"
+      prefHeight="280.0" prefWidth="480.0" spacing="6" styleClass="gamePage">
+    <padding>
+        <Insets top="8" right="10" bottom="8" left="10"/>
+    </padding>
+
+    <Label text="Round Results" styleClass="resultsTitle"/>
+
+    <VBox styleClass="resultsBox">
+        <Label fx:id="DealerLine" wrapText="true" styleClass="resultsText"/>
+    </VBox>
+
+    <VBox styleClass="resultsBox" spacing="2">
+        <Label fx:id="Player1Line" wrapText="true" styleClass="resultsText"/>
+        <Label fx:id="Player1Money" wrapText="true" styleClass="resultsMoney"/>
+    </VBox>
+
+    <VBox styleClass="resultsBox" spacing="2">
+        <Label fx:id="Player2Line" wrapText="true" styleClass="resultsText"/>
+        <Label fx:id="Player2Money" wrapText="true" styleClass="resultsMoney"/>
+    </VBox>
+
+    <HBox spacing="10">
+        <Button text="Play Again" onAction="#handleContinue" styleClass="DealButton"/>
+        <Button text="Main Menu" onAction="#handleMainMenu" styleClass="DealButton"/>
+        <Button text="Exit" onAction="#handleExit" styleClass="DealButton"/>
+        <Button text="Theme" onAction="#handleThemeButton" styleClass="DealButton"/>
+    </HBox>
+</VBox>

@@ -16,6 +16,7 @@ public class InstructionController {
         Scene scene = new Scene(root, 480, 280);
         scene.getStylesheets().add(
                 Main.class.getResource("/edu/uic/cs342/poker/css/style.css").toExternalForm());
+        ThemeChange.apply(scene);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();;
         stage.setTitle("CS 342 - Three Card Poker Starter");
         stage.setScene(scene);

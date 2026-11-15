@@ -21,6 +21,7 @@
             <Button text="      Start     " onAction="#handleStartButton" styleClass="welcome-button"/>
             <Button text="Instructions" onAction="#handleInstructionButton" styleClass="welcome-button"/>
             <Button text="      Exit      " onAction="#handleExitButton" styleClass="welcome-button"/>
+            <Button text="Theme" onAction="#handleThemeButton" styleClass="welcome-button"/>
         </VBox>
     </right>
 
