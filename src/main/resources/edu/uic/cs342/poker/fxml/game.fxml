@@ -100,5 +100,6 @@
         <Label fx:id="Fold2" text="FOLD" visible="false" styleClass="Fold"/>
     </HBox>
 
-
+    <Button fx:id="ResultsButton" AnchorPane.topAnchor="150" AnchorPane.leftAnchor="187"
+            text="View Results" onAction="#handleViewResults" visible="false" styleClass="DealButton"/>
 </AnchorPane>

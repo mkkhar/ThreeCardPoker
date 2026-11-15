@@ -1,23 +1,32 @@
 package edu.uic.cs342.poker.service;
 
 import edu.uic.cs342.poker.model.Card;
+import edu.uic.cs342.poker.logic.ThreeCardLogic;
+import edu.uic.cs342.poker.model.Dealer;
+import edu.uic.cs342.poker.model.Player;
+
+import java.util.ArrayList;
 
 public class GameService {
-    public int player1Money = 100;
-    public int player2Money = 100;
-    public int ante1 = 0;
-    public int ante2 = 0;
-    private int pairPlus1 = 0;
-    private int pairPlus2 = 0;
-    public int player1Decision = 0; //0 - no decision, 1 - fold, 2 - bet
-    public int player2Decision = 0; //0 - no decision, 1 - fold, 2 - bet
+    public static final int STARTING_MONEY = 100;
 
+    private final Player player1 = new Player(1);
+    private final Player player2 = new Player(2);
+    private final Dealer dealer = new Dealer();
+    private ArrayList<Card> dealerHand = new ArrayList<>();
+    private RoundResult lastResult = null;
+    private int roundsPlayed = 0;
 
+    //doesn't crash on letters anymore
     public int parseString(String text) {
-        if (text == "") {
+        if (text == null || text.isBlank()) {
             return 0;
         }
-        return Integer.parseInt(text);
+        try {
+            return Integer.parseInt(text.trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
     public boolean isValidAnte(int amount) {
         return amount >= 5 && amount <= 25;
@@ -27,34 +36,18 @@ public class GameService {
     }
 
     public void placeDeals(int player, int ante, int pairPlus) {
-        if (player == 1) {
-            ante1 = ante;
-            pairPlus1 = pairPlus;
-            player1Money -= (ante + pairPlus);
-        } else if (player == 2) {
-            ante2 = ante;
-            pairPlus2 = pairPlus;
-            player2Money -= (ante + pairPlus);
+        Player p = getPlayer(player);
+        if (p.hasPlacedBets() || !isValidAnte(ante) || !isValidPairPlus(pairPlus)) {
+            return;
+        }
+        p.placeBets(ante, pairPlus);
+        if (bothPLayersBet()) {
+            dealCards();
         }
     }
 
     public boolean bothPLayersBet() {
-        if (ante1 > 0 && ante2 > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public boolean placeDeals(int player, boolean bet) {
-        if (bet) {
-            if (player == 1) {
-                player1Money -= ante1;
-            } else {
-                player2Money -= ante2;
-            }
-            return true;
-        }
-        return false;
+        return player1.hasPlacedBets() && player2.hasPlacedBets();
     }
 
 
@@ -66,49 +59,135 @@ public class GameService {
 
     public void resultPhase() {}
 
-    public int handRanking(Card card1, Card card2, Card card3) {
-        int hand;
-        boolean oneByOne = false;
-
-        if ( (card1.rank()+1 == card2.rank() && card2.rank()+1 == card3.rank()) ||
-                (card2.rank()+1 == card1.rank() && card1.rank()+1 == card3.rank()) ||
-                (card2.rank()+1 == card3.rank() && card3.rank()+1 == card1.rank()) ||
-                (card1.rank()+1 == card3.rank() && card3.rank()+1 == card2.rank()) ||
-                (card3.rank()+1 == card2.rank() && card2.rank()+1 == card1.rank()) ||
-                (card3.rank()+1 == card1.rank() && card1.rank()+1 == card3.rank()) ) {
-            oneByOne = true;
-        }
-
-        if (card1.suit() == card2.suit() && card3.suit() == card2.suit()
-                && oneByOne) {
-            hand =  1; //"StraightFlush";
-        } else if (card1.rank() == card2.rank() && card3.rank() == card2.rank()) {
-            hand = 2; //"ThreeOfAKind";
-        } else if (oneByOne) {
-            hand = 3; //"Straight";
-        } else if (card1.suit() == card2.suit() && card3.suit() == card2.suit()) {
-            hand = 4; //"Flush";
-        } else if (card1.rank() == card2.rank() || card1.rank() == card3.rank() || card2.rank() == card3.rank()) {
-            hand = 5; //"Pair";
-        } else {
-            hand = 6; //"HighCard";
-        }
-        return hand;
+    private void dealCards() {
+        dealer.newDeck();
+        player1.setHand(dealer.dealHand());
+        player2.setHand(dealer.dealHand());
+        dealerHand = dealer.dealHand();
     }
 
-    public int pairPlusCalculation(int handRank, int bet) {
-        int payout = 0;
-        if (handRank == 1) {
-            payout = bet * 40; //"StraightFlush";
-        } else if (handRank == 2) {
-            payout = bet * 30; //"ThreeOfAKind";
-        } else if (handRank == 3) {
-            payout = bet * 6; //"Straight";
-        } else if (handRank == 4) {
-            payout = bet * 3; //"Flush";
-        } else if (handRank == 5) {
-            payout = bet; //"Pair";
+    // the Play wager equals the Ante. Returns the amount, or 0 if it is not allowed right now
+    public int placePlay(int playerNumber) {
+        Player p = getPlayer(playerNumber);
+        if (!bothPLayersBet() || p.hasDecided()) {
+            return 0;
         }
-        return payout;
+        p.placePlay();
+        return p.getPlay();
+    }
+
+    public boolean fold(int playerNumber) {
+        Player p = getPlayer(playerNumber);
+        if (!bothPLayersBet() || p.hasDecided()) {
+            return false;
+        }
+        p.fold();
+        return true;
+    }
+
+    public boolean bothPlayersDecided() {
+        return player1.hasDecided() && player2.hasDecided();
+    }
+
+    public ArrayList<Card> getPlayerHand(int playerNumber) {
+        return getPlayer(playerNumber).getHand();
+    }
+
+    public ArrayList<Card> getDealerHand() {
+        return new ArrayList<>(dealerHand);
+    }
+
+    public int getAnte(int playerNumber) {
+        return getPlayer(playerNumber).getAnte();
+    }
+
+    public int getPairPlus(int playerNumber) {
+        return getPlayer(playerNumber).getPairPlus();
+    }
+
+    public int getTotalWinnings(int playerNumber) {
+        return getPlayer(playerNumber).getTotalWinnings();
+    }
+
+    // the player's money: starting money plus winnings so far, minus the wagers that are
+    // sitting on the table while the round is still going
+    public int getMoney(int playerNumber) {
+        Player p = getPlayer(playerNumber);
+        int money = STARTING_MONEY + p.getTotalWinnings();
+        if (lastResult == null) {
+            money = money - p.getAnte() - p.getPairPlus() - p.getPlay();
+        }
+        return money;
+    }
+
+    // true if leaving now would throw away a round or earlier winnings
+    public boolean hasActiveGame() {
+        boolean betsOnTable = lastResult == null && (player1.hasPlacedBets() || player2.hasPlacedBets());
+        return betsOnTable || roundsPlayed > 0;
+    }
+
+    // settles the round, updates both players' winnings and returns what the Results screen
+    // shows. Calling it again for the same round gives back the same result without paying twice.
+    public RoundResult resolveRound() {
+        if (lastResult != null) {
+            return lastResult;
+        }
+        if (!bothPlayersDecided()) {
+            throw new IllegalStateException("Both players must Play or Fold first");
+        }
+        int dealerRank = ThreeCardLogic.evalHand(dealerHand);
+        boolean qualifies = ThreeCardLogic.dealerQualifies(dealerHand);
+
+        RoundResult.PlayerResult r1 = settle(player1, qualifies);
+        RoundResult.PlayerResult r2 = settle(player2, qualifies);
+
+        lastResult = new RoundResult(getDealerHand(), dealerRank,
+                ThreeCardLogic.handName(dealerRank), qualifies, r1, r2);
+        roundsPlayed++;
+        return lastResult;
+    }
+
+    private RoundResult.PlayerResult settle(Player p, boolean dealerQualifies) {
+        ArrayList<Card> hand = p.getHand();
+        int rank = ThreeCardLogic.evalHand(hand);
+        int comparison = ThreeCardLogic.compareHands(dealerHand, hand);
+
+        int antePlayNet = ThreeCardLogic.antePlayNet(p.isFolded(), dealerQualifies, comparison, p.getAnte());
+        int pairPlusNet = ThreeCardLogic.pairPlusNet(p.isFolded(), hand, p.getPairPlus());
+        int total = antePlayNet + pairPlusNet;
+        p.addWinnings(total);
+
+        String outcome;
+        if (p.isFolded()) {
+            outcome = "Folded";
+        } else if (!dealerQualifies) {
+            outcome = "Dealer did not qualify";
+        } else if (comparison == ThreeCardLogic.PLAYER_WINS) {
+            outcome = "Win";
+        } else if (comparison == ThreeCardLogic.DEALER_WINS) {
+            outcome = "Lose";
+        } else {
+            outcome = "Push";
+        }
+        return new RoundResult.PlayerResult(p.getNumber(), hand, rank, ThreeCardLogic.handName(rank),
+                p.isFolded(), outcome, antePlayNet, pairPlusNet, total, p.getTotalWinnings());
+    }
+
+    // clears wagers, hands and folds for a new round. Winnings carry over.
+    public void startNextRound() {
+        player1.startRound();
+        player2.startRound();
+        dealerHand = new ArrayList<>();
+        lastResult = null;
+    }
+
+    private Player getPlayer(int playerNumber) {
+        if (playerNumber == 1) {
+            return player1;
+        }
+        if (playerNumber == 2) {
+            return player2;
+        }
+        throw new IllegalArgumentException("Player must be 1 or 2");
     }
 }

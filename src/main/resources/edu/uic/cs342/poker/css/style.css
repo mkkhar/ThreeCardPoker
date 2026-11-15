@@ -149,3 +149,22 @@
     -fx-font-size: 10px;
     -fx-font-weight: bold;
 }
+
+.cardFace {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-color: #2E1B21;
+    -fx-border-radius: 4;
+}
+
+.cardText {
+    -fx-text-fill: #1E1E1E;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.cardTextRed {
+    -fx-text-fill: #B00020;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}

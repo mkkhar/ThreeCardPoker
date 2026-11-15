@@ -1,6 +1,7 @@
 package edu.uic.cs342.poker.controller;
 
 import edu.uic.cs342.poker.Main;
+import edu.uic.cs342.poker.service.GameSession;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -11,12 +12,14 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
+
 public class WelcomeController {
     @FXML
     private Label welcomeLabel;
 
     @FXML
     private void handleStartButton(ActionEvent event) throws Exception {
+        GameSession.newGame();
         FXMLLoader loader = new FXMLLoader(
                 Main.class.getResource("/edu/uic/cs342/poker/fxml/game.fxml"));
         Parent root = loader.load();
