@@ -36,7 +36,10 @@ mvn test
 - Results - Shows the outcome and final score, and lets the player play again or return to the menu.
 
 ## The purpose of each animation
-Manasvi pls girl
+We used three animations. The players’ cards fade in one by one when they’re dealt so you can see the cards being handed out. 
+The dealer’s cards flip over one at a time after both players decide, so the reveal feels like a real moment. 
+After that, the View Results button pulses to tell you what to click next. 
+Everything is also shown in text, so the game still makes sense without the animations.
 
 ## Changes made as a result of Part 1 usability testing
 1. Added error handling messages.
@@ -60,7 +63,9 @@ Changing buttons to only be available during their own phase was the most benefi
 Now there is absolutely no confusion about what to do.
 4. How do the animations help users understand game events?
 
-Manasvi pls
+The players’ cards fading in one by one when they’re dealt help you understand that the cards being handed out.
+The reveal of the cards feels like a real moment instead of just UI on a computer.
+View Results button pulses to help you understand what to click next.
 5. How could the interface be redesigned without changing the game rules?
 
 Instead of typing input for Ante and Pair+, the range could be implemented.

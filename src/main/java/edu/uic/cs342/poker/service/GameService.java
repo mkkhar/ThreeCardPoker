@@ -51,14 +51,6 @@ public class GameService {
     }
 
 
-    public void bettingPhase() {}
-
-    public void decisionPhase() {}
-
-    public void revealPhase() {}
-
-    public void resultPhase() {}
-
     private void dealCards() {
         dealer.newDeck();
         player1.setHand(dealer.dealHand());
