@@ -29,11 +29,16 @@ mvn test
 - Logic - required winner logic.
 - Resources - layout and styling.
 
+## UML Class Diagraml
+<img width="513" height="278" alt="Screenshot 2026-11-15 220230" src="https://github.com/user-attachments/assets/6c7522a8-e760-4fd5-a62d-7af058de6db2" />
+
 ## The purpose of each required screen
 - Welcome - Lets the player start a new game, view instructions, exit the game safely, and set another theme.
 - Instruction - Page with game rules explanation.
 - Game - Main play area. Shows the board, current turn, score/status, and controls.
 - Results - Shows the outcome and final score, and lets the player play again or return to the menu.
+<img width="426" height="298" alt="Screenshot 2026-11-02 230548" src="https://github.com/user-attachments/assets/19535f10-e1c2-45f8-a216-c108303a5f7c" />
+
 
 ## The purpose of each animation
 We used three animations. The players’ cards fade in one by one when they’re dealt so you can see the cards being handed out. 
