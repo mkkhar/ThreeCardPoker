@@ -19,9 +19,9 @@ mvn clean javafx:run
 mvn test
 ```
 
-## Demo
+## Demo Video
 
-[![Watch the demo]]([https://youtube.com/your-video-link](https://youtu.be/oYxZpTfzlE8))
+[Watch the demo](https://youtu.be/oYxZpTfzlE8)
 
 ## The responsibilities of the major software components
 - Controllers - handle user input from FXML, call the service, and update the view.
