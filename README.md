@@ -1,6 +1,10 @@
 # CS 342 Three Card Poker
 ## By Mika Kharoshka and Manasvi Sharma
 
+## About
+
+This is a two-player Three Card Poker game where each player is dealt three cards and competes to make the best hand. Hands are ranked from high card up through pair, flush, straight, three of a kind, and straight flush, and the player with the stronger hand wins the round. The project handles dealing, hand evaluation, and tiebreakers, and was built as a way to practice game logic and clean, readable code.
+
 ## Requirements
 - JDK 25
 - Maven 3.9+ (or compatible)
@@ -14,13 +18,6 @@ mvn clean javafx:run
 ```bash
 mvn test
 ```
-
-## Major software components
-- `src/main/java/`: Java application, controllers, model, services and game logic
-- `src/main/resources/edu/uic/cs342/poker/fxml/`: FXML layouts
-- `src/main/resources/edu/uic/cs342/poker/css/`: CSS stylesheets
-- `src/main/resources/edu/uic/cs342/poker/images/`: images 
-- `src/test/java/`: JUnit tests
 
 ## The responsibilities of the major software components
 - Controllers - handle user input from FXML, call the service, and update the view.
@@ -38,13 +35,6 @@ mvn test
 - Game - Main play area. Shows the board, current turn, score/status, and controls.
 - Results - Shows the outcome and final score, and lets the player play again or return to the menu.
 <img width="426" height="298" alt="Screenshot 2026-11-02 230548" src="https://github.com/user-attachments/assets/19535f10-e1c2-45f8-a216-c108303a5f7c" />
-
-
-## The purpose of each animation
-We used three animations. The players’ cards fade in one by one when they’re dealt so you can see the cards being handed out. 
-The dealer’s cards flip over one at a time after both players decide, so the reveal feels like a real moment. 
-After that, the View Results button pulses to tell you what to click next. 
-Everything is also shown in text, so the game still makes sense without the animations.
 
 ## Changes made as a result of Part 1 usability testing
 1. Added error handling messages.
