@@ -26,7 +26,7 @@ mvn test
 - Logic - required winner logic.
 - Resources - layout and styling.
 
-## UML Class Diagraml
+## UML Class Diagram
 <img width="513" height="278" alt="Screenshot 2026-11-15 220230" src="https://github.com/user-attachments/assets/6c7522a8-e760-4fd5-a62d-7af058de6db2" />
 
 ## The purpose of each required screen
